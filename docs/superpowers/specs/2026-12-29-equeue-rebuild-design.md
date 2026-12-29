@@ -90,6 +90,7 @@ The idea is a printed queue ticket. It comes from the product and suits any sect
 
 - Laravel 12 and Blade, one plain CSS file, small plain JavaScript files. No front-end framework or build step.
 - Remove Bootstrap, Vite, `package.json` and `package-lock.json`, and the unused `welcome` page. No working screen uses the npm packages, so this also clears the 13 npm audit warnings.
+- The `composer dev` script also calls `npm run dev` and `npx`; rewrite it to run without them.
 - Starts from the branch in pull request 3 (updated PHP packages).
 - Order: (1) static mockups of the ticket, board and staff screens for Mark to approve, (2) data and queue rules, (3) screens, (4) settings, (5) demo data, README and screenshots.
 
