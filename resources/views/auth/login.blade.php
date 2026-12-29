@@ -1,27 +1,15 @@
 @extends('layouts.app')
 
+@section('title', 'Staff login')
+@section('main-class', 'page narrow')
+
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card p-4 shadow-sm">
-            <h3 class="text-center mb-4">Officer Login</h3>
-
-            <form method="POST" action="{{ route('login') }}">
-                @csrf
-
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email address</label>
-                    <input id="email" type="email" class="form-control" name="email" required autofocus>
-                </div>
-
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input id="password" type="password" class="form-control" name="password" required>
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100">Login</button>
-            </form>
-        </div>
-    </div>
-</div>
+    <h1>Staff login</h1>
+    <form method="POST" action="{{ route('login') }}" class="stack">
+        @csrf
+        <label class="field">Email<input type="email" name="email" value="{{ old('email') }}" autocomplete="username" required autofocus></label>
+        <label class="field">Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="main">Log in</button>
+    </form>
+    <p><a href="{{ route('password.request') }}">Forgot your password?</a></p>
 @endsection

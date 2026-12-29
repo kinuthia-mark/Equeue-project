@@ -7,9 +7,9 @@ use Illuminate\Console\Command;
 
 class CreateOfficer extends Command
 {
-    protected $signature = 'officer:create {email} {--name=Officer}';
+    protected $signature = 'officer:create {email} {--name=Officer} {--admin : Can change the settings}';
 
-    protected $description = 'Create an officer account that can use the dashboard';
+    protected $description = 'Create a staff account. The first one is always an admin';
 
     public function handle(): int
     {
@@ -29,8 +29,11 @@ class CreateOfficer extends Command
             return self::FAILURE;
         }
 
-        User::create(['name' => $this->option('name'), 'email' => $email, 'password' => $password]);
-        $this->info("Officer {$email} created.");
+        // Without an admin nobody could open the settings.
+        $admin = $this->option('admin') || User::doesntExist();
+
+        User::create(['name' => $this->option('name'), 'email' => $email, 'password' => $password, 'is_admin' => $admin]);
+        $this->info(($admin ? 'Admin' : 'Staff')." account {$email} created.");
 
         return self::SUCCESS;
     }
