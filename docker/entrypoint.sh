@@ -33,4 +33,7 @@ fi
 
 run "php artisan config:cache && php artisan route:cache && php artisan view:cache"
 
+# Runs the daily job that clears old customer names and emails.
+run "php artisan schedule:work > /dev/null 2>&1" &
+
 exec "$@"

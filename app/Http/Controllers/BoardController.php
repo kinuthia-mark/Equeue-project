@@ -5,36 +5,25 @@ namespace App\Http\Controllers;
 use App\Models\QueueEntry;
 
 /**
- * The public "now serving" board, meant for a TV screen in the waiting room.
- * It needs no login and shows only queue numbers, never names or emails.
+ * The public board for a TV in the waiting room. It needs no login and shows
+ * only ticket numbers, never names or emails.
  */
 class BoardController extends Controller
 {
-    public function show()
+    public function __invoke()
     {
-        return view('board', ['services' => $this->snapshot()]);
-    }
+        // People still at a counter come first, so quick visits elsewhere
+        // never push a current call off the screen.
+        $calls = QueueEntry::with('counter', 'offering')->today()
+            ->whereNotNull('last_called_at')
+            ->whereIn('status', [QueueEntry::IN_SERVICE, QueueEntry::COMPLETED])
+            ->orderByRaw('CASE WHEN status = ? THEN 0 ELSE 1 END', [QueueEntry::IN_SERVICE])
+            ->orderByDesc('last_called_at')->orderByDesc('id')
+            ->limit(6)->get();
 
-    /** Polled by the board page every few seconds. */
-    public function json()
-    {
-        return response()->json(['services' => $this->snapshot(), 'updated_at' => now()->toIso8601String()]);
-    }
+        $next = QueueEntry::today()->where('status', QueueEntry::WAITING)
+            ->orderBy('id')->limit(6)->pluck('queue_number');
 
-    private function snapshot(): array
-    {
-        $services = [];
-
-        foreach (config('services_list.services') as $slug => $service) {
-            $services[] = [
-                'slug' => $slug,
-                'label' => $service['label'],
-                'now_serving' => QueueEntry::nowServing($slug)?->queue_number,
-                'up_next' => QueueEntry::upNext($slug)->pluck('queue_number')->all(),
-                'waiting' => QueueEntry::where('service', $slug)->where('status', QueueEntry::WAITING)->count(),
-            ];
-        }
-
-        return $services;
+        return view('board', compact('calls', 'next'));
     }
 }

@@ -18,7 +18,7 @@ class NowServing extends Mailable implements ShouldQueue
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: "It's your turn - {$this->entry->queue_number}");
+        return new Envelope(subject: "{$this->entry->queue_number}: go to {$this->entry->counter->name}");
     }
 
     public function content(): Content
