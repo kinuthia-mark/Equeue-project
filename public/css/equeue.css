@@ -11,7 +11,7 @@
 
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-body { font: 400 17px/1.45 Barlow, system-ui, sans-serif; color: var(--ink); background: var(--paper); min-height: 100vh; }
+body { font: 400 17px/1.45 Barlow, system-ui, sans-serif; color: var(--ink); background: var(--paper); min-height: 100vh; display: flex; flex-direction: column; }
 h1, h2, .num { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; line-height: 1; letter-spacing: -.01em; }
 h1 { font-size: 48px; text-wrap: balance; }
 h2 { font-size: 32px; }
@@ -51,7 +51,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .bar nav a { padding: 12px 0; }
 .bar nav [aria-current] { font-weight: 600; text-decoration-thickness: 3px; }
 .at { display: flex; align-items: center; gap: 8px; }
-.page { max-width: 1040px; margin: 0 auto; padding: 48px 32px 80px; }
+.page { width: 100%; max-width: 1040px; margin: 0 auto; padding: 48px 32px 80px; }
 .page.narrow { max-width: 560px; }
 .narrow > p:last-child { margin-top: 24px; }
 .big { min-height: 80px; font: 600 32px/1 'Barlow Condensed', sans-serif; }
@@ -67,7 +67,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 
 /* Customer ticket */
 .on-line { background: var(--line); }
-.ticket { max-width: 440px; min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; overflow-x: clip; }
+.ticket { width: 100%; max-width: 440px; min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; overflow-x: clip; }
 .ticket > section { background: var(--paper); padding: 28px 24px; }
 .top .num { font-size: min(37vw, 165px); font-weight: 700; line-height: .85; margin: 20px 0 8px -4px; }
 .top .num, .now .num { letter-spacing: -.02em; }
@@ -85,9 +85,9 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .foot button { width: 100%; }
 
 .called { min-height: 100vh; background: var(--signal); color: var(--on-signal); padding: 28px max(24px, calc(50vw - 240px)); display: flex; flex-direction: column; }
-.called h1 { font-size: min(24vw, 130px); font-weight: 700; line-height: .88; margin: auto 0 24px; overflow-wrap: anywhere; }
+/* --len is the longest word or name, so long ones shrink instead of breaking. */
+.called h1 { font-size: min(24vw, 130px, min(88vw, 432px) / (var(--len) * .48)); font-weight: 700; line-height: .88; margin: auto 0 24px; overflow-wrap: anywhere; }
 .called h1 span { display: block; }
-.called .num { font-size: 56px; }
 .called p { font-size: 20px; }
 .called .num { font-size: 56px; margin-bottom: 4px; }
 .called footer { margin-top: auto; }
@@ -99,21 +99,26 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .board > header .num { font-size: 3.4vw; }
 .board > main { display: grid; grid-template-rows: 2.3fr; grid-auto-rows: 1fr; min-height: 0; }
 .row { display: grid; grid-template-columns: 36% minmax(0, 1fr) auto; align-items: center; gap: 1vw; padding: 0 3vw; border-top: 2px solid var(--line); min-height: 0; }
-.row .num { font-size: 6vw; }
-.many .row .num { font-size: 4.4vw; }
+.row { --size: 6vw; }
+.many .row { --size: 4.4vw; }
+.row .num { font-size: var(--size); }
+.row .num:last-child { font-size: min(var(--size), 46vw / (var(--len) * .46)); }
+.row.is-done { color: var(--muted); }
 .row:first-child { font-size: 2.4vw; }
 .row:first-child .num:first-child { font-size: 14vw; font-weight: 700; }
-.row:first-child .num:last-child { font-size: 9vw; }
+.many .row:first-child, .row:first-child { --size: 9vw; }
 .row.is-calling { background: var(--signal); color: var(--on-signal); border-color: var(--signal); }
+.is-calling + .is-calling { border-color: var(--on-signal); }
 .empty { align-self: center; text-align: center; font: 600 5vw/1 'Barlow Condensed', sans-serif; }
 .board > footer { background: var(--ink); color: var(--paper); }
 #next { display: flex; align-items: baseline; gap: 2.4vw; margin-right: auto; }
 #next .num { font-size: 3.4vw; }
+#sound, #sound + span { white-space: nowrap; }
 #sound { color: inherit; border-color: currentColor; }
 .board :focus-visible { outline-color: var(--signal); }
 
 /* Staff screen */
-.desk { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: calc(100vh - 73px); }
+.desk { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .now { padding: 40px 32px; display: flex; flex-direction: column; border-right: 2px dashed var(--line); }
 .now .num { font-size: clamp(100px, 16vw, 230px); font-weight: 700; line-height: .85; margin: 16px 0 20px -4px; }
 .who { font-size: 24px; font-weight: 600; overflow-wrap: anywhere; }
@@ -126,8 +131,8 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .waiting th { font-size: 26px; }
 .waiting td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
 .waiting small { display: block; }
-details { margin-top: 24px; }
-summary { list-style: none; }
+summary { list-style: none; float: right; margin-top: -8px; }
+details form { clear: both; margin: 0; padding: 16px 0 32px; }
 summary::-webkit-details-marker { display: none; }
 
 /* Settings */

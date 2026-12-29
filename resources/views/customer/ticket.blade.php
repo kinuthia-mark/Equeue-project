@@ -27,7 +27,7 @@
     @if ($called)
         <main id="ticket" class="called" data-live data-called="{{ $entry->last_called_at->timestamp }}">
             <p class="brand">{{ $business->business_name }}</p>
-            <h1>Go to <span>{{ $entry->counter->name }}</span></h1>
+            <h1 style="--len: {{ max(array_map('mb_strlen', explode(' ', $entry->counter->name))) }}">Go to <span>{{ $entry->counter->name }}</span></h1>
             <p class="num">{{ $entry->queue_number }}</p>
             <p>{{ $entry->serviceLabel() }}. Show this screen when you get there.</p>
             <footer>Called at {{ $entry->last_called_at->format('H:i') }}</footer>
