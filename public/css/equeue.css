@@ -92,30 +92,38 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .called .num { font-size: 56px; margin-bottom: 4px; }
 .called footer { margin-top: auto; }
 
-/* TV board, sized by the screen so it looks the same on any TV */
-.board { height: 100vh; display: grid; grid-template-rows: auto 1fr auto; font-size: max(14px, 1.7vw); overflow: hidden; }
-.board > header, .board > footer { display: flex; justify-content: space-between; align-items: center; gap: 3vw; padding: 1.4vw 3vw; }
-.board > header h1 { font: 600 1.7vw/1.2 Barlow, sans-serif; }
-.board > header .num { font-size: 3.4vw; }
+/* TV board. --u is 1% of the width, or less when the window is wider than a TV,
+   so the rows always fit the height too. */
+.board { --u: min(1vw, 1.7778vh); height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; font-size: calc(var(--u) * 1.7); overflow: hidden; }
+.board > header, .board > footer { display: flex; justify-content: space-between; align-items: center; gap: calc(var(--u) * 3); padding: calc(var(--u) * 1.4) 3vw; }
+.board > header h1 { font: 600 1em/1.2 Barlow, sans-serif; }
+.board > header .num { font-size: calc(var(--u) * 3.4); }
 .board > main { display: grid; grid-template-rows: 2.3fr; grid-auto-rows: 1fr; min-height: 0; }
-.row { display: grid; grid-template-columns: 36% minmax(0, 1fr) auto; align-items: center; gap: 1vw; padding: 0 3vw; border-top: 2px solid var(--line); min-height: 0; }
-.row { --size: 6vw; }
-.many .row { --size: 4.4vw; }
-.row .num { font-size: var(--size); }
-.row .num:last-child { font-size: min(var(--size), 46vw / (var(--len) * .46)); }
+.row { --size: 6; display: grid; grid-template-columns: 36% minmax(0, 1fr) auto; align-items: center; gap: var(--u); padding: 0 3vw; border-top: 2px solid var(--line); min-height: 0; }
+.many .row { --size: 4.4; }
+.row .num { font-size: calc(var(--u) * var(--size)); }
+.row .num:last-child { font-size: calc(var(--u) * min(var(--size), 100 / var(--len))); }
 .row.is-done { color: var(--muted); }
-.row:first-child { font-size: 2.4vw; }
-.row:first-child .num:first-child { font-size: 14vw; font-weight: 700; }
-.many .row:first-child, .row:first-child { --size: 9vw; }
+.row:first-child { font-size: calc(var(--u) * 2.4); }
+.row:first-child .num:first-child { font-size: calc(var(--u) * 14); font-weight: 700; }
+.many .row:first-child, .row:first-child { --size: 9; }
 .row.is-calling { background: var(--signal); color: var(--on-signal); border-color: var(--signal); }
 .is-calling + .is-calling { border-color: var(--on-signal); }
-.empty { align-self: center; text-align: center; font: 600 5vw/1 'Barlow Condensed', sans-serif; }
+.empty { align-self: center; text-align: center; font: 600 calc(var(--u) * 5)/1 'Barlow Condensed', sans-serif; }
 .board > footer { background: var(--ink); color: var(--paper); }
-#next { display: flex; align-items: baseline; gap: 2.4vw; margin-right: auto; }
-#next .num { font-size: 3.4vw; }
+#next { display: flex; align-items: baseline; gap: calc(var(--u) * 2.4); margin-right: auto; white-space: nowrap; }
+#next .num { font-size: calc(var(--u) * 3.4); }
 #sound, #sound + span { white-space: nowrap; }
-#sound { color: inherit; border-color: currentColor; }
+#sound { color: inherit; border-color: currentColor; font-size: max(12px, .7em); min-height: 0; padding: .6em 1em; }
 .board :focus-visible { outline-color: var(--signal); }
+/* Taller than wide, such as a phone or an upright screen */
+@media (max-aspect-ratio: 1/1) {
+    .board { font-size: max(14px, 2.4vw); }
+    .board > footer { flex-wrap: wrap; }
+    .board > header .num, #next .num { font-size: 6vw; }
+    #next { flex-basis: 100%; }
+    .row:first-child { font-size: max(14px, 2.8vw); }
+}
 
 /* Staff screen */
 .desk { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
