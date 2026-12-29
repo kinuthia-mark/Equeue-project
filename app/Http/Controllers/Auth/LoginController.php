@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
@@ -27,7 +28,13 @@ class LoginController extends Controller
      */
     protected function redirectTo()
     {
-        return '/officer';
+        return '/staff';
+    }
+
+    /** Accounts that have been switched off can't log in. */
+    protected function credentials(Request $request)
+    {
+        return $request->only($this->username(), 'password') + ['active' => true];
     }
 
     /**

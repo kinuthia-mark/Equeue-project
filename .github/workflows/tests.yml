@@ -58,9 +58,9 @@ jobs:
           exit 1
       - name: Pages respond and show the demo queues
         run: |
-          curl -fs http://127.0.0.1:8000/ | grep -q "Join the Queue"
-          curl -fs http://127.0.0.1:8000/board | grep -q "Now Serving"
-          curl -fs http://127.0.0.1:8000/board/json | grep -q '"now_serving":"PA-'
+          curl -fs http://127.0.0.1:8000/ | grep -q "Get a ticket"
+          curl -fs http://127.0.0.1:8000/board | grep -q "Demo Clinic"
+          curl -fs http://127.0.0.1:8000/board | grep -q "C-0"
       - name: Container logs
         if: always()
         run: docker logs equeue

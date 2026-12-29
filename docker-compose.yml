@@ -1,5 +1,5 @@
 # Run eQueue with demo data:  docker compose up --build
-# Then open http://localhost:8000 (officer login: officer@example.com / password)
+# Then open http://localhost:8000 (staff login: staff@example.com / password)
 services:
   app:
     build: .
@@ -7,6 +7,7 @@ services:
       - "8000:8000"
     environment:
       DEMO_DATA: "1"
+      DEMO_BUSINESS: ${DEMO_BUSINESS:-clinic}
       DB_DATABASE: /app/storage/db/database.sqlite
     volumes:
       - equeue-db:/app/storage/db
