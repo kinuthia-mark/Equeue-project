@@ -22,7 +22,7 @@ class BoardController extends Controller
             ->limit(6)->get();
 
         $next = QueueEntry::today()->where('status', QueueEntry::WAITING)
-            ->orderBy('id')->limit(6)->pluck('queue_number');
+            ->orderBy('id')->limit(5)->pluck('queue_number');
 
         return view('board', compact('calls', 'next'));
     }

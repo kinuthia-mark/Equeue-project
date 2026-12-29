@@ -42,6 +42,19 @@
     </section>
 
     <section class="waiting">
+        <details>
+            <summary class="button">Add a walk-in</summary>
+            <form method="POST" action="{{ route('staff.walk-in') }}" class="stack">
+                @csrf
+                <label class="field">Service
+                    <select name="service" required>
+                        @foreach ($services as $service)<option value="{{ $service->slug }}">{{ $service->name }}</option>@endforeach
+                    </select>
+                </label>
+                <label class="field">Name (optional)<input name="name" maxlength="255" autocomplete="off"></label>
+                <button class="solid">Give them a number</button>
+            </form>
+        </details>
         <div id="line" data-live>
             <h2>{{ $line->count() }} waiting</h2>
             <table>
@@ -56,18 +69,5 @@
             </table>
             <p class="muted">{{ $servedToday }} served today at all counters.</p>
         </div>
-        <details>
-            <summary class="button">Add a walk-in</summary>
-            <form method="POST" action="{{ route('staff.walk-in') }}" class="stack">
-                @csrf
-                <label class="field">Service
-                    <select name="service" required>
-                        @foreach ($services as $service)<option value="{{ $service->slug }}">{{ $service->name }}</option>@endforeach
-                    </select>
-                </label>
-                <label class="field">Name (optional)<input name="name" maxlength="255" autocomplete="off"></label>
-                <button class="solid">Give them a number</button>
-            </form>
-        </details>
     </section>
 @endsection

@@ -13,7 +13,11 @@
     <main id="calls" data-live data-called="{{ $calls->max('last_called_at')?->timestamp }}" @class(['many' => $calls->count() > 4])>
         @forelse ($calls as $call)
             {{-- Highlighted only while the call is fresh, so amber always means "look up". --}}
-            <div @class(['row', 'is-calling' => $call->status === 'in_service' && $call->last_called_at->gt(now()->subSeconds(90))])>
+            <div style="--len: {{ max(9, Str::length($call->counter?->name)) }}" @class([
+                'row',
+                'is-done' => $call->status !== 'in_service',
+                'is-calling' => $call->status === 'in_service' && $call->last_called_at->gt(now()->subSeconds(90)),
+            ])>
                 <span class="num">{{ $call->queue_number }}</span>
                 <span>{{ $call->serviceLabel() }}</span>
                 <span class="num">{{ $call->counter?->name }}</span>
